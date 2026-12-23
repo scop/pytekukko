@@ -6,10 +6,18 @@ lockfile_version = 4
 version = "1.1.12"
 backend = "aqua:crate-ci/committed"
 specifiers = ["1.1.12"]
-unsupported_platforms = [
-    "linux-arm64",
-    "linux-arm64-musl",
-]
+
+[tools.committed."platforms.linux-arm64"]
+checksum = "sha256:2077f9fa0157f3e0bfa7273327aa26c793d05b16620e046e499a982dd6fd2e7c"
+checksum_source = "mise-versions"
+url = "https://github.com/crate-ci/committed/releases/download/v1.1.12/committed-v1.1.12-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/crate-ci/committed/releases/assets/711175274"
+
+[tools.committed."platforms.linux-arm64-musl"]
+checksum = "sha256:2077f9fa0157f3e0bfa7273327aa26c793d05b16620e046e499a982dd6fd2e7c"
+checksum_source = "mise-versions"
+url = "https://github.com/crate-ci/committed/releases/download/v1.1.12/committed-v1.1.12-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/crate-ci/committed/releases/assets/711175274"
 
 [tools.committed."platforms.linux-x64"]
 checksum = "sha256:9a860b0a557bc842df663ce923213ff36f077ae2783f8db3123738823279387f"
