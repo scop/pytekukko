@@ -2,7 +2,7 @@
 
 # Copyright 2021 Ville Skyttä
 
-from datetime import date, timezone
+from datetime import UTC, date
 from datetime import datetime as dt
 from decimal import Decimal
 from typing import Annotated
@@ -22,7 +22,7 @@ def _to_local_date(value: str | dt) -> date:
     """Convert timestamp to date in the service time zone, ignoring the time of day."""
     parsed = value if isinstance(value, dt) else _DATETIME.validate_python(value)
     return (
-        (parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed)
+        (parsed.replace(tzinfo=UTC) if parsed.tzinfo is None else parsed)
         .astimezone(SERVICE_TIMEZONE)
         .date()
     )

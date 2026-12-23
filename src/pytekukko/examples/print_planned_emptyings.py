@@ -8,7 +8,7 @@ import argparse
 import asyncio
 import json
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import icalendar
 
@@ -48,7 +48,7 @@ async def run_example() -> None:
             await client.logout()
 
     if args.icalendar:
-        now = datetime.now(tz=timezone.utc)
+        now = datetime.now(tz=UTC)
         cal = icalendar.Calendar.new(
             prodid=f"pytekukko/{pytekukko.__version__}",
             name="Jätekukko planned emptyings",
