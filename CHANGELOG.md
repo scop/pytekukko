@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0](https://github.com/scop/pytekukko/compare/v1.0.0...v1.1.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* drop Python 3.10 support
+
+### Features
+
+* drop Python 3.10 support ([d966d46](https://github.com/scop/pytekukko/commit/d966d46a0b3b2250e9a662d1558a81e33ba5f6a0))
+
 ## [1.0.0](https://github.com/scop/pytekukko/compare/v0.17.1...v1.0.0) (2026-10-15)
 
 
