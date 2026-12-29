@@ -54,17 +54,17 @@ def example_argparser(description: str | None) -> ArgumentParser:
     _ = argparser.add_argument(
         "--username",
         type=str,
-        **arg_environ_default("PYTEKUKKO_USERNAME"),  # type: ignore[arg-type]
+        **arg_environ_default("PYTEKUKKO_USERNAME"),  # type: ignore[mypy:arg-type]
     )
     _ = argparser.add_argument(
         "--password",
         type=str,
-        **arg_environ_default("PYTEKUKKO_PASSWORD"),  # type: ignore[arg-type]
+        **arg_environ_default("PYTEKUKKO_PASSWORD"),  # type: ignore[mypy:arg-type]
     )
     _ = argparser.add_argument(
         "--token-file",
         type=str,
-        **arg_environ_default(  # type: ignore[arg-type]
+        **arg_environ_default(  # type: ignore[mypy:arg-type]
             "PYTEKUKKO_TOKEN_FILE",
             optional=True,
         ),
@@ -72,7 +72,7 @@ def example_argparser(description: str | None) -> ArgumentParser:
     _ = argparser.add_argument(
         "--cookie-jar-file",
         type=str,
-        **arg_environ_default(  # type: ignore[arg-type]
+        **arg_environ_default(  # type: ignore[mypy:arg-type]
             "PYTEKUKKO_COOKIE_JAR_FILE",
             optional=True,
         ),
