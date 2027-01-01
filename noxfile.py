@@ -8,7 +8,7 @@ nox.options.error_on_external_run = True
 
 
 @nox.session(
-    python=[f"3.{x}" for x in range(11, 16)] + [f"pypy3.{x}" for x in range(11, 13)]
+    python=[f"3.{x}" for x in range(11, 17)] + [f"pypy3.{x}" for x in range(11, 13)]
 )
 def test(session: nox.Session) -> None:
     """Run tests."""
@@ -40,6 +40,10 @@ def test(session: nox.Session) -> None:
         (  # https://github.com/dateutil/dateutil/pull/1285, dateutil <= 2.8.2
             "default:datetime.datetime.utcfromtimestamp:"
             "DeprecationWarning:dateutil.tz.tz"
+        ),
+        "-W",
+        (  # pydantic_core -> typing_extensions getattr()s typing.AnyStr on 3.16
+            "default:'typing.AnyStr':DeprecationWarning:typing_extensions"
         ),
     ]
 
