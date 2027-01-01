@@ -88,3 +88,8 @@ typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+
+[tool.uv]
+# pytest-asyncio 2.0.0 pre-release needed for testing on 3.16 as of 2027-01-01,
+# allow for all Python versions for simplicity.
+prerelease-package = { pytest-asyncio = "allow" }
